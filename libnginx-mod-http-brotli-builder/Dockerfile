@@ -24,7 +24,7 @@ RUN rm ngx_brotli/placeholder; stat ngx_brotli/.git || git clone --branch ${MODU
 RUN git -C ngx_brotli describe --tags HEAD | tr -d v | tee /tmp/module-version
 
 WORKDIR /work/ngx_brotli/deps/brotli
-RUN git checkout ${BROTLI_VERSION}
+RUN git fetch && git checkout ${BROTLI_VERSION}
 WORKDIR /work/ngx_brotli/deps/brotli/out
 RUN cmake \
     -DCMAKE_BUILD_TYPE=Release \
