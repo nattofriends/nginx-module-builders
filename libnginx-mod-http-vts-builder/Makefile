@@ -1,5 +1,5 @@
 NGINX_VERSION ?= $(shell curl -s https://nginx.org/en/CHANGES | grep -m1 -Po "(\d+\.)+\d+")
-MODULE_VERSION ?= 0.2.4
+MODULE_VERSION ?= 0.2.7
 
 DISTRIB ?= $(shell . /etc/os-release; echo $$ID)
 RELEASE ?= $(shell . /etc/os-release; echo $$VERSION_CODENAME)
