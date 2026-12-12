@@ -12,7 +12,7 @@ dist:
 
 build: dist
 	cat src && rsync -avr $$(cat src)/ ngx_http_error_abuse_module/ ||:
-	BUILDKIT_PROGRESS=plain docker build --network=host \
+	BUILDKIT_PROGRESS=plain docker build --network=host --no-cache-filter stage2 \
 		-t $(BUILD_IMAGE) \
 		--build-arg DISTRIB=$(DISTRIB) \
 		--build-arg RELEASE=$(RELEASE) \

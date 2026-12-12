@@ -1,17 +1,18 @@
 ARG DISTRIB
 ARG RELEASE
 
-FROM ${DISTRIB}:${RELEASE}
+FROM ${DISTRIB}:${RELEASE} AS stage1
 
 ARG RELEASE
 
 ENV DEBIAN_FRONTEND="noninteractive"
-
 RUN apt-get update && apt-get --no-install-recommends --no-install-suggests -y install \
     git wget ca-certificates curl openssl gnupg2 apt-transport-https \
     unzip make libpcre2-dev zlib1g-dev build-essential devscripts \
     debhelper quilt lsb-release libssl-dev lintian uuid-dev \
     libzstd-dev
+
+FROM stage1 AS stage2
 
 ARG NGINX_VERSION
 ARG NGINX_DEB_RELEASE=1

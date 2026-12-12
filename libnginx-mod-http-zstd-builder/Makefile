@@ -1,6 +1,5 @@
 NGINX_VERSION ?= $(shell curl -s https://nginx.org/en/CHANGES | grep -m1 -Po "(\d+\.)+\d+")
 MODULE_VERSION ?= master
-ZSTD_VERSION ?= release
 
 DISTRIB ?= $(shell . /etc/os-release; echo $$ID)
 RELEASE ?= $(shell . /etc/os-release; echo $$VERSION_CODENAME)
@@ -12,13 +11,12 @@ dist:
 
 build: dist
 	cat src && rsync -avr $$(cat src)/ ngx_http_zstd_module/ ||:
-	BUILDKIT_PROGRESS=plain docker build --network=host \
+	BUILDKIT_PROGRESS=plain docker build --network=host --no-cache-filter stage2 \
 		-t $(BUILD_IMAGE) \
 		--build-arg DISTRIB=$(DISTRIB) \
 		--build-arg RELEASE=$(RELEASE) \
 		--build-arg NGINX_VERSION=$(NGINX_VERSION) \
 		--build-arg MODULE_VERSION=$(MODULE_VERSION) \
-		--build-arg ZSTD_VERSION=$(ZSTD_VERSION) \
 		.
 	docker run $(BUILD_IMAGE) ls /dist
 	mkdir -p dist/$(DISTRIB)-$(RELEASE)
