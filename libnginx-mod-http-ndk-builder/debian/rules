@@ -1,0 +1,21 @@
+#!/usr/bin/make -f
+
+package = libnginx-mod-http-ndk
+
+%:
+	dh $@
+
+clean:
+	dh_testdir
+	dh_testroot
+	dh_clean
+	rm -f $(CURDIR)/objs
+
+override_dh_auto_configure:
+	./configure --add-dynamic-module=../ngx_devel_kit --with-compat \
+		--with-cc-opt="-DNDK_SET_VAR=1 -DNDK_UPSTREAM_LIST=1"
+
+override_dh_auto_build:
+	make modules
+
+override_dh_auto_install:

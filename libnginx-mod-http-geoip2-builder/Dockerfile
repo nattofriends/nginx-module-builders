@@ -23,7 +23,7 @@ WORKDIR /work
 COPY placeholder ./ngx_http_geoip2_module*/ /work/ngx_http_geoip2_module/
 RUN rm ngx_http_geoip2_module/placeholder; stat ngx_http_geoip2_module/.git || git clone --branch ${MODULE_VERSION} https://github.com/leev/ngx_http_geoip2_module ngx_http_geoip2_module
 
-RUN (git -C ngx_http_geoip2_module describe --tags HEAD || echo "0+$(git -C ngx_http_geoip2_module describe --tags HEAD --always)") | tee /tmp/module-version
+RUN git -C ngx_http_geoip2_module describe --tags HEAD | tee /tmp/module-version
 
 RUN wget -qO - https://nginx.org/download/nginx-${NGINX_VERSION}.tar.gz | tar xzf -
 WORKDIR /work/nginx-${NGINX_VERSION}

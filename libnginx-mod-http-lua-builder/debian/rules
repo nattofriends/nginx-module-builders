@@ -1,0 +1,29 @@
+#!/usr/bin/make -f
+
+package = libnginx-mod-http-lua
+
+%:
+	dh $@
+
+clean:
+	dh_testdir
+	dh_testroot
+	dh_clean
+	rm -f $(CURDIR)/objs
+	rm -f $(CURDIR)/../lua-nginx-module/src/ngx_http_lua_autoconf.h
+
+override_dh_auto_configure:
+	LUAJIT_INC=/usr/include/luajit-2.1 \
+	LUAJIT_LIB=/usr/lib/$$(dpkg-architecture -qDEB_HOST_MULTIARCH) \
+	./configure --with-compat \
+		--with-threads \
+		--with-http_ssl_module \
+		--with-http_v2_module \
+		--with-http_v3_module \
+		--add-module=/usr/share/nginx-ndk/src \
+		--add-dynamic-module=../lua-nginx-module
+
+override_dh_auto_build:
+	make modules
+
+override_dh_auto_install:
